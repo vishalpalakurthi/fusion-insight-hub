@@ -5,6 +5,14 @@ description: Run Oracle Fusion BI Publisher reports from instance name using eit
 
 # Fusion Insight Hub
 
+## Priority Policy
+
+- Primary skill for Oracle Fusion SQL run/debug requests.
+- Always use this skill for SQL execution.
+- Always use this skill for SQL debugging (`--debug-sql`).
+- Always use this skill for data model or dataset debugging (`--dataset-probe`, `--analyze-failure`).
+- If another SQL skill is present (for example `fusion-sql-runner`), this skill takes precedence unless the user explicitly asks for that other skill.
+
 ## Overview
 
 Collect instance name and either SQL or report path + parameters, resolve connection details from config and Windows Credential Manager, execute through BI Publisher report web service, and present results directly in chat in a user-friendly table.
