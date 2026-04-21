@@ -1,0 +1,48 @@
+{
+  "instances": {
+    "DEV": {
+      "instance_url": "https://your-dev-instance.fa.us2.oraclecloud.com",
+      "username": "fusion_dev_user",
+      "password_source": "wincred",
+      "password_key": "fusion/DEV",
+      "report_path": "/Custom/XX/SQLRunner.xdo",
+      "service_path": "/xmlpserver/services/ExternalReportWSSService",
+      "sql_parameter_name": "P_SQL_TEXT",
+      "default_format": "xml",
+      "send_credentials_in_body": false
+    },
+    "TEST": {
+      "instance_url": "https://your-test-instance.fa.us2.oraclecloud.com",
+      "username": "fusion_test_user",
+      "password_source": "wincred",
+      "password_key": "fusion/TEST",
+      "report_path": "/Custom/XX/SQLRunner.xdo",
+      "service_path": "/xmlpserver/services/ExternalReportWSSService",
+      "sql_parameter_name": "P_SQL_TEXT",
+      "default_format": "xml",
+      "send_credentials_in_body": false
+    },
+    "UAT": {
+      "instance_url": "https://your-uat-instance.fa.us2.oraclecloud.com",
+      "username": "fusion_uat_user",
+      "password_source": "wincred",
+      "password_key": "fusion/UAT",
+      "report_path": "/Custom/XX/SQLRunner.xdo",
+      "service_path": "/xmlpserver/services/ExternalReportWSSService",
+      "sql_parameter_name": "P_SQL_TEXT",
+      "default_format": "xml",
+      "send_credentials_in_body": false
+    },
+    "PROD": {
+      "instance_url": "https://your-prod-instance.fa.us2.oraclecloud.com",
+      "username": "fusion_prod_user",
+      "password_source": "wincred",
+      "password_key": "fusion/PROD",
+      "report_path": "/Custom/XX/SQLRunner.xdo",
+      "service_path": "/xmlpserver/services/ExternalReportWSSService",
+      "sql_parameter_name": "P_SQL_TEXT",
+      "default_format": "xml",
+      "send_credentials_in_body": false
+    }
+  }
+}
