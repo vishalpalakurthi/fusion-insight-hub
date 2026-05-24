@@ -1,4 +1,4 @@
 interface:
   display_name: "Fusion Insight Hub"
-  short_description: "Run and debug Fusion BI reports"
-  default_prompt: "Use Fusion Insight Hub to run SQL/report-mode executions, analyze report failures, probe datasets, and provide RCA with fix guidance. Always present execution results directly in chat."
+  short_description: "Run, review, and package Fusion BI reports"
+  default_prompt: "Use Fusion Insight Hub to run SQL/report-mode executions, create BI Publisher data model/report packages through CatalogService uploadObject, analyze report failures, probe datasets, and provide RCA with fix guidance. Always present execution results directly in chat."

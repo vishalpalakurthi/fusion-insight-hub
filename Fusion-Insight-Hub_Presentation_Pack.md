@@ -31,6 +31,7 @@ In a Skill, `SKILL.md` contains:
 
 Fusion-Insight-Hub enables:
 - SQL execution in Oracle Fusion context
+- Static SQL code review for report/data-model datasets
 - SQL debugging (especially empty-result diagnosis)
 - BI Publisher report failure analysis with likely root-cause guidance
 - Dataset probe support for deeper diagnostics
@@ -92,10 +93,11 @@ In short: SKILL.md is the brain, scripts are the hands, references are the memor
 ### Slide 5 - Fusion-Insight-Hub Functionalities (4 min)
 "Fusion-Insight-Hub provides an end-to-end diagnostic flow:
 1. Run SQL through BI Publisher integration.
-2. Debug SQL conditions when output is empty.
-3. Analyze report failures with root-cause hints.
-4. Probe dataset-level risk signals for deeper troubleshooting.
-5. Support object extraction for migration scenarios.
+2. Review report/data-model SQL for static quality and performance risks.
+3. Debug SQL conditions when output is empty.
+4. Analyze report failures with root-cause hints.
+5. Probe dataset-level risk signals for deeper troubleshooting.
+6. Support object extraction for migration scenarios.
 Business impact: faster issue isolation, fewer trial-and-error cycles, and more reliable fixes."
 
 ### Slide 6 - Dependencies and Guardrails (3 min)
@@ -127,6 +129,8 @@ My ask: let’s run a pilot with live tickets for 2 weeks, track time saved, and
   "It reduces variation and shortens root-cause time."
 - Is it secure?
   "Yes, credentials stay in Credential Manager; no plaintext password exposure."
+- Can it review report SQL?
+  "Yes, it can fetch report/data-model datasets and flag static SQL risks such as functions on indexed columns, risky scalar subqueries, missing lookup filters, and missing HCM effective-date predicates."
 - Can other teams use it?
   "Yes, it is portable by design through skill export/import and config remapping."
 
