@@ -1,0 +1,18 @@
+<?xml version = '1.0' encoding = 'UTF-8'?>
+<security>
+   <policy rolename="BIAuthor" roleGUID="BIAuthor" roleDisplayName="BI Author Role">
+      <folderPermission>
+         <allow path="/Custom/ALD Reports/FIN/Receivables/Aldar AR Receipt Report.xdo" recursive="false" permissions="oracle.bi.publisher.fullControl,;&#x9; "/>
+      </folderPermission>
+   </policy>
+   <policy rolename="BIAdministrator" roleGUID="BIAdministrator" roleDisplayName="BI Administrator Role">
+      <folderPermission>
+         <allow path="/Custom/ALD Reports/FIN/Receivables/Aldar AR Receipt Report.xdo" recursive="false" permissions="oracle.bi.publisher.fullControl,;&#x9; "/>
+      </folderPermission>
+   </policy>
+   <policy rolename="BIConsumer" roleGUID="BIConsumer" roleDisplayName="BI Consumer Role">
+      <folderPermission>
+         <allow path="/Custom/ALD Reports/FIN/Receivables/Aldar AR Receipt Report.xdo" recursive="false" permissions="oracle.bi.publisher.read,;&#x9; oracle.bi.publisher.traverse,;&#x9; "/>
+      </folderPermission>
+   </policy>
+</security>

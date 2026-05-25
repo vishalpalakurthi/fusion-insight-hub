@@ -1,0 +1,26 @@
+<?xml version = '1.0' encoding = 'utf-8'?>
+<report xmlns="http://xmlns.oracle.com/oxp/xmlp" xmlns:xsd="http://wwww.w3.org/2001/XMLSchema" version="2.0" dataModel="true" useBipParameters="true" producerName="fin-financialCommon" parameterVOName="" parameterTaskFlow="" customDataControl="" cachePerUser="true" cacheSmartRefresh="false" cacheUserRefresh="false">
+   <dataModel url="/Custom/ALD Reports/FIN/Receivables/Data Model/Aldar AR Receipt DM.xdm"/>
+   <description/>
+   <property name="showControls" value="true"/>
+   <property name="online" value="true"/>
+   <property name="openLinkInNewWindow" value="true"/>
+   <property name="autoRun" value="false"/>
+   <property name="cacheDocument" value="true"/>
+   <property name="showReportLinks" value="true"/>
+   <property name="asynchronousRun" value="false"/>
+   <property name="priority" value="normal"/>
+   <property name="sendOutputAsUrl" value="insLevel"/>
+   <property name="cacheDuration" value="30"/>
+   <property name="controledByExtApp" value="false"/>
+   <property name="ignoreEmailDomainRestrictions" value="false"/>
+   <property name="saveXMLForRepublishing" value="true"/>
+   <property name="disableMakeOutputPublic" value="false"/>
+   <parameters paramPerLine="3" style="parameterLocation:in-horizontal;promptLocation:side;"/>
+   <templates default="Output">
+      <template label="Output1" url="AR Receipt Template.rtf" type="rtf" outputFormat="pdf,xlsx" defaultFormat="pdf" locale="en" disableMasterTemplate="true" active="false" viewOnline="false"/>
+      <template label="Output2" url="AR Receipt Template1.rtf" type="rtf" outputFormat="pdf,xlsx" defaultFormat="pdf" locale="en" disableMasterTemplate="true" active="false" viewOnline="false"/>
+      <template label="Output3" url="AR Receipt Template2.rtf" type="rtf" outputFormat="pdf,xlsx" defaultFormat="pdf" locale="en" disableMasterTemplate="true" active="false" viewOnline="false"/>
+      <template label="Output" url="AR Receipt RTF Temp LAST.rtf" type="rtf" outputFormat="pdf,xlsx" defaultFormat="pdf" locale="en" disableMasterTemplate="true" active="true" viewOnline="true"/>
+   </templates>
+</report>

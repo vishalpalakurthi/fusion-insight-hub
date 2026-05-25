@@ -1559,9 +1559,14 @@ def resolve_report_data_model_path(
     return extract_data_model_path_from_report_xml(report_xml)
 
 
-def _sql_without_literals_and_comments(sql_text: str) -> str:
+def _sql_without_comments(sql_text: str) -> str:
     text = re.sub(r"/\*.*?\*/", " ", sql_text, flags=re.S)
     text = re.sub(r"--.*?$", " ", text, flags=re.M)
+    return text
+
+
+def _sql_without_literals_and_comments(sql_text: str) -> str:
+    text = _sql_without_comments(sql_text)
     text = re.sub(r"'(?:''|[^'])*'", "''", text)
     text = re.sub(r'"(?:""|[^"])*"', '""', text)
     return text
@@ -2279,6 +2284,28 @@ def _extract_table_aliases(sql_text: str) -> dict[str, str]:
         if alias in stop_words:
             alias = table_name
         aliases[alias] = table_name
+
+    from_idx = _find_keyword_top_level(cleaned, "from")
+    if from_idx >= 0:
+        tail_idx = -1
+        for marker in ("where", "group by", "having", "order by", "fetch", "offset", "union", "minus", "intersect"):
+            idx = _find_keyword_top_level(cleaned, marker, start=from_idx + 4)
+            if idx >= 0 and (tail_idx < 0 or idx < tail_idx):
+                tail_idx = idx
+        from_clause = cleaned[from_idx + 4 : tail_idx if tail_idx >= 0 else len(cleaned)]
+        comma_pat = re.compile(
+            r"(?:^|,)\s*([A-Za-z][A-Za-z0-9_$#]*(?:\.[A-Za-z][A-Za-z0-9_$#]*)?)"
+            r"(?:\s+(?:AS\s+)?([A-Za-z][A-Za-z0-9_$#]*))?",
+            re.I,
+        )
+        for match in comma_pat.finditer(from_clause):
+            table_token = match.group(1)
+            alias_token = match.group(2)
+            table_name = _table_leaf_name(table_token)
+            alias = (alias_token or table_name).upper()
+            if alias in stop_words:
+                alias = table_name
+            aliases[alias] = table_name
     return aliases
 
 
@@ -2474,6 +2501,7 @@ def review_dataset_sql(
     aliases = _extract_table_aliases(sql_text)
     alias_refs = _extract_alias_column_refs(sql_text, aliases)
     cleaned_upper = _review_text(sql_text)
+    sql_with_literals_upper = _sql_without_comments(sql_text or "").upper()
     existing_tables = metadata.get("tables", set())
     columns_by_table = metadata.get("columns", {})
     indexed_columns = metadata.get("indexed_columns", {})
@@ -2590,8 +2618,13 @@ def review_dataset_sql(
             )
         )
 
-    if "FND_LOOKUP_VALUES" in {t for t in aliases.values()}:
-        if not re.search(r"\bENABLED_FLAG\s*=\s*'Y'", cleaned_upper):
+    if "FND_LOOKUP_VALUES" in {t for t in aliases.values()} or "FND_LOOKUP_VALUES" in cleaned_upper:
+        enabled_flag_pat = (
+            r"\b(?:[A-Z][A-Z0-9_$#]*\.)?ENABLED_FLAG\s*=\s*'Y'"
+            r"|"
+            r"'Y'\s*=\s*(?:[A-Z][A-Z0-9_$#]*\.)?ENABLED_FLAG\b"
+        )
+        if not re.search(enabled_flag_pat, sql_with_literals_upper):
             findings.append(
                 SQLReviewFinding(
                     "HIGH",

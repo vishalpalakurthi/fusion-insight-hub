@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="UTF-8" standalone="yes" ?>
+<metadata>
+  <entries>
+    <entry>
+      <key><![CDATA[bip:DisplayName]]></key>
+      <value><![CDATA[Aldar AR Receipt Report]]></value>
+    </entry>
+    <entry>
+      <key><![CDATA[DESCRIPTION]]></key>
+      <value><![CDATA[]]></value>
+    </entry>
+    <entry>
+      <key><![CDATA[ESS_JOB_PKG_NAME]]></key>
+      <value><![CDATA[]]></value>
+    </entry>
+    <entry>
+      <key><![CDATA[ESS_JOB_DEF_NAME]]></key>
+      <value><![CDATA[]]></value>
+    </entry>
+    <entry>
+      <key><![CDATA[propertyMap]]></key>
+      <value><![CDATA[1]]></value>
+    </entry>
+    <entry>
+      <key><![CDATA[path]]></key>
+      <value><![CDATA[%2FCustom%2FALD+Reports%2FFIN%2FReceivables%2FAldar+AR+Receipt+Report.xdo]]></value>
+    </entry>
+  </entries>
+</metadata>
